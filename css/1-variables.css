@@ -1,47 +1,44 @@
 /* ============================================================
-   Design tokens
-   Principles: 8-pt spacing grid, modular type scale, one accent hue
-   (violet) + one cool counter-accent (cyan), semantic state colours,
-   tinted neutrals (never pure grey/black), elevation by shadow+border.
+   Design tokens — Minimal & Plain Editorial System
+   8-pt spacing grid, neutral paper-and-ink palette (90%+ neutral),
+   single restrained accent, stepped dark-mode charcoal planes.
    ============================================================ */
 :root {
-    /* Colour — light */
-    --bg: #f5f4fb;
+    /* Colour — light (alabaster canvas, pure white card, obsidian ink) */
+    --bg: #f8f9fa;
     --surface: #ffffff;
-    --surface-alt: #f3f1fa;
-    --surface-alt-hover: #eae7f6;
-    --border: rgba(40, 30, 100, 0.10);
-    --border-strong: rgba(40, 30, 100, 0.20);
+    --surface-alt: #f2f4f7;
+    --surface-alt-hover: #e7eaef;
+    --border: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.16);
 
-    --ink: #17142b;
-    --ink-soft: #5d5977;
-    --ink-faint: #6b6784;
+    --ink: #111318;
+    --ink-soft: #525866;
+    --ink-faint: #717784;
 
-    --accent: #5b45f0;
-    --accent-2: #0fb5d3;
+    /* Primary CTA: monochrome obsidian; Interactive focus/selection: restrained cobalt */
+    --cta-bg: #111318;
+    --cta-ink: #ffffff;
+    --accent: #2563eb;
     --accent-ink: #ffffff;
-    --accent-soft: rgba(91, 69, 240, 0.09);
-    --accent-soft-hover: rgba(91, 69, 240, 0.16);
+    --accent-soft: rgba(37, 99, 235, 0.07);
+    --accent-soft-hover: rgba(37, 99, 235, 0.13);
 
-    --success: #0f7a55;
-    --success-soft: rgba(15, 122, 85, 0.11);
-    --danger: #c5362d;
-    --danger-soft: rgba(197, 54, 45, 0.10);
-    --warn: #a15c07;
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.08);
+    --danger: #b91c1c;
+    --danger-soft: rgba(185, 28, 28, 0.08);
+    --warn: #b45309;
     --on-success: #ffffff;
     --on-danger: #ffffff;
 
-    --glow-1: rgba(91, 69, 240, 0.20);
-    --glow-2: rgba(15, 181, 211, 0.16);
-
-    /* Fluid scale. cqi = 1% of the app container's width, so type and space
-       follow the component (not the window) and stay proportional anywhere. */
-    --pad-card: clamp(1rem, 0.45rem + 3.4cqi, 2.25rem);
+    /* Fluid scale (container-relative) */
+    --pad-card: clamp(1.25rem, 0.75rem + 3cqi, 2.5rem);
     --key: 1.875rem;            /* option letter tile */
-    --tap: 2.75rem;             /* minimum comfortable touch target (44px) */
-    --measure: 68ch;            /* readable line length */
+    --tap: 2.75rem;             /* minimum 44px touch target */
+    --measure: 64ch;            /* optimal reading line length */
 
-    /* Space (8-pt) */
+    /* Space (8-pt base, 4-pt fine) */
     --s-1: 0.25rem;
     --s-2: 0.5rem;
     --s-3: 0.75rem;
@@ -50,10 +47,10 @@
     --s-6: 2rem;
     --s-7: 3rem;
 
-    /* Shape */
-    --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 24px;
+    /* Concentric Shape */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
     --radius-pill: 999px;
 
     /* Type */
@@ -63,82 +60,113 @@
     --fs-sm: 0.875rem;
     --fs-base: 1rem;
     --fs-lg: 1.125rem;
-    --fs-xl: clamp(1.2rem, 0.95rem + 1.33cqi, 1.65rem);
-    --fs-2xl: clamp(1.75rem, 1.2rem + 3.6cqi, 2.75rem);
+    --fs-xl: clamp(1.2rem, 0.98rem + 1.2cqi, 1.55rem);
+    --fs-2xl: clamp(1.75rem, 1.25rem + 3cqi, 2.5rem);
 
-    /* Elevation */
-    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 1px 2px rgba(30, 20, 90, 0.06), 0 24px 56px -12px rgba(50, 35, 140, 0.18);
-    --shadow-raise: 0 1px 2px rgba(30, 20, 90, 0.08), 0 8px 20px -6px rgba(50, 35, 140, 0.22);
-    --shadow-btn: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 6px 16px -4px rgba(91, 69, 240, 0.55);
+    /* Elevation — whisper-quiet structural depth */
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -8px rgba(15, 23, 42, 0.06);
+    --shadow-raise: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-btn: 0 1px 2px rgba(15, 23, 42, 0.12);
 
-    /* Motion */
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* entrances: fast start, soft landing */
-    --ease-in: cubic-bezier(0.5, 0, 0.75, 0);        /* exits */
+    /* Motion — fast, crisp, zero bounce */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
     --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
-    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* overshoot for confirmations */
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     --dur-fast: 140ms;
-    --dur-base: 240ms;
-    --dur-slow: 420ms;
+    --dur-base: 200ms;
+    --dur-slow: 320ms;
+
+    color-scheme: light;
+}
+
+
+:root[data-theme="warm"] {
+    --bg: #f3ead6;
+    --surface: #fbf5e8;
+    --surface-alt: #efe4cc;
+    --surface-alt-hover: #e6d8b9;
+    --border: rgba(68, 52, 24, 0.11);
+    --border-strong: rgba(68, 52, 24, 0.22);
+
+    --ink: #2b2113;
+    --ink-soft: #64533b;
+    --ink-faint: #7c6a50;
+
+    --cta-bg: #2b2113;
+    --cta-ink: #fbf5e8;
+    --accent: #9a5b13;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(154, 91, 19, 0.10);
+    --accent-soft-hover: rgba(154, 91, 19, 0.18);
+
+    --success: #166534;
+    --success-soft: rgba(22, 101, 52, 0.10);
+    --danger: #991b1b;
+    --danger-soft: rgba(153, 27, 27, 0.10);
+    --warn: #9a5b13;
+    --on-success: #ffffff;
+    --on-danger: #ffffff;
+
+    --shadow-card: 0 1px 2px rgba(68, 52, 24, 0.06), 0 8px 24px -8px rgba(68, 52, 24, 0.09);
+    --shadow-raise: 0 1px 2px rgba(68, 52, 24, 0.07);
+    --shadow-btn: 0 1px 2px rgba(68, 52, 24, 0.16);
 
     color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-    --bg: #0b0a13;
-    --surface: #14121f;
-    --surface-alt: #1c1a2c;
-    --surface-alt-hover: #25223a;
-    --border: rgba(200, 195, 255, 0.10);
-    --border-strong: rgba(200, 195, 255, 0.22);
+    --bg: #111215;
+    --surface: #18191d;
+    --surface-alt: #212329;
+    --surface-alt-hover: #2a2d35;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
 
-    --ink: #f1effc;
-    --ink-soft: #aaa6c4;
-    --ink-faint: #8f8bab;
+    --ink: #f1f3f5;
+    --ink-soft: #9ca3af;
+    --ink-faint: #788091;
 
-    --accent: #9b8bff;
-    --accent-2: #3bd0ea;
-    --accent-ink: #120d3a;
-    --accent-soft: rgba(155, 139, 255, 0.14);
-    --accent-soft-hover: rgba(155, 139, 255, 0.23);
+    --cta-bg: #f1f3f5;
+    --cta-ink: #111215;
+    --accent: #60a5fa;
+    --accent-ink: #0c1424;
+    --accent-soft: rgba(96, 165, 250, 0.12);
+    --accent-soft-hover: rgba(96, 165, 250, 0.20);
 
-    --success: #4be0a0;
-    --success-soft: rgba(75, 224, 160, 0.13);
-    --danger: #ff8073;
-    --danger-soft: rgba(255, 128, 115, 0.13);
-    --warn: #f2b559;
-    --on-success: #04241a;
-    --on-danger: #3a0a06;
+    --success: #4ade80;
+    --success-soft: rgba(74, 222, 128, 0.10);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.10);
+    --warn: #fbbf24;
+    --on-success: #052e16;
+    --on-danger: #450a0a;
 
-    --glow-1: rgba(120, 95, 255, 0.28);
-    --glow-2: rgba(30, 190, 225, 0.16);
-
-    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 1px 2px rgba(0, 0, 0, 0.4), 0 28px 64px -16px rgba(0, 0, 0, 0.65);
-    --shadow-raise: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 24px -8px rgba(0, 0, 0, 0.6);
-    --shadow-btn: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 6px 18px -4px rgba(155, 139, 255, 0.45);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    --shadow-raise: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.4);
 
     color-scheme: dark;
 }
 
-/* Respect system preference until the person makes an explicit choice */
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
-        --bg: #0b0a13; --surface: #14121f; --surface-alt: #1c1a2c; --surface-alt-hover: #25223a;
-        --border: rgba(200, 195, 255, 0.10); --border-strong: rgba(200, 195, 255, 0.22);
-        --ink: #f1effc; --ink-soft: #aaa6c4; --ink-faint: #8f8bab;
-        --accent: #9b8bff; --accent-2: #3bd0ea; --accent-ink: #120d3a;
-        --accent-soft: rgba(155, 139, 255, 0.14); --accent-soft-hover: rgba(155, 139, 255, 0.23);
-        --success: #4be0a0; --success-soft: rgba(75, 224, 160, 0.13);
-        --danger: #ff8073; --danger-soft: rgba(255, 128, 115, 0.13); --warn: #f2b559;
-        --on-success: #04241a; --on-danger: #3a0a06;
-        --glow-1: rgba(120, 95, 255, 0.28); --glow-2: rgba(30, 190, 225, 0.16);
-        --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 1px 2px rgba(0, 0, 0, 0.4), 0 28px 64px -16px rgba(0, 0, 0, 0.65);
-        --shadow-raise: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 24px -8px rgba(0, 0, 0, 0.6);
-        --shadow-btn: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 6px 18px -4px rgba(155, 139, 255, 0.45);
+        --bg: #111215; --surface: #18191d; --surface-alt: #212329; --surface-alt-hover: #2a2d35;
+        --border: rgba(255, 255, 255, 0.08); --border-strong: rgba(255, 255, 255, 0.16);
+        --ink: #f1f3f5; --ink-soft: #9ca3af; --ink-faint: #788091;
+        --cta-bg: #f1f3f5; --cta-ink: #111215;
+        --accent: #60a5fa; --accent-ink: #0c1424;
+        --accent-soft: rgba(96, 165, 250, 0.12); --accent-soft-hover: rgba(96, 165, 250, 0.20);
+        --success: #4ade80; --success-soft: rgba(74, 222, 128, 0.10);
+        --danger: #f87171; --danger-soft: rgba(248, 113, 113, 0.10); --warn: #fbbf24;
+        --on-success: #052e16; --on-danger: #450a0a;
+        --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+        --shadow-raise: 0 1px 2px rgba(0, 0, 0, 0.35);
+        --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.4);
         color-scheme: dark;
     }
 }
 
-/* Motion is never required to understand the UI */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;

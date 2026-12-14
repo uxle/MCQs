@@ -42,11 +42,7 @@ textarea.text-input { resize: vertical; min-height: 6rem; line-height: 1.5; font
     text-wrap: balance;
 }
 .hero-title:focus { outline: none; }
-.gradient-text {
-    background: linear-gradient(95deg, var(--accent) 0%, var(--accent-2) 100%);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; color: transparent;
-}
+.gradient-text { color: var(--ink-soft); font-weight: 650; }
 .hero-sub { margin: 0; max-width: 46ch; font-size: var(--fs-lg); color: var(--ink-soft); text-wrap: pretty; }
 
 /* Visual weight order on this screen: headline > the one filled button >
@@ -80,13 +76,13 @@ textarea.text-input { resize: vertical; min-height: 6rem; line-height: 1.5; font
     color: var(--accent); font-size: 1.4rem;
     transition: transform var(--dur-slow) var(--ease-spring), background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
 }
-.upload-dropzone.dragover .upload-badge { transform: translateY(-6px) scale(1.12); background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+.upload-dropzone.dragover .upload-badge { background: var(--accent); color: var(--accent-ink); }
 .upload-title { font-weight: 650; font-size: var(--fs-base); letter-spacing: -0.01em; }
 .upload-hint { font-size: var(--fs-sm); color: var(--ink-soft); }
 .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 @media (hover: hover) and (pointer: fine) {
-    .upload-dropzone:hover { border-color: var(--accent); background: var(--accent-soft); }
-    .upload-dropzone:hover .upload-badge { transform: translateY(-3px) rotate(-4deg); background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+    .upload-dropzone:hover { border-color: var(--ink-faint); background: var(--surface-alt-hover); }
+    .upload-dropzone:hover .upload-badge { background: var(--cta-bg); color: var(--cta-ink); }
 }
 
 .home-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
@@ -94,14 +90,14 @@ textarea.text-input { resize: vertical; min-height: 6rem; line-height: 1.5; font
 .home-actions .btn-primary { order: -1; }
 .template-link { align-self: flex-start; }
 
-.feature-chips { list-style: none; margin: auto 0 0; padding: var(--s-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-2); border-top: 1px solid var(--border); }
+.feature-chips { list-style: none; margin: auto 0 0; padding: var(--s-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-3); border-top: 1px solid var(--border); }
 .feature-chips li {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    padding: 0.3rem 0.7rem; border-radius: var(--radius-pill);
-    background: var(--surface-alt); color: var(--ink-soft);
-    font-size: max(var(--fs-xs), 0.75rem); font-weight: 600;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.2rem 0;
+    background: transparent; color: var(--ink-soft);
+    font-size: max(var(--fs-xs), 0.75rem); font-weight: 500;
 }
-.feature-chips .icon { color: var(--accent); }
+.feature-chips .icon { color: var(--ink-faint); }
 .feature-chips .feature-lead { background: none; padding-inline: 0; color: var(--ink-faint); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 650; }
 
 /* ============================================================
@@ -110,8 +106,14 @@ textarea.text-input { resize: vertical; min-height: 6rem; line-height: 1.5; font
 .progress { margin-bottom: var(--s-3); }
 .progress-track { display: flex; gap: 4px; height: 0.4375rem; }
 .seg {
+    all: unset; box-sizing: border-box;
     flex: 1; position: relative; overflow: hidden; border-radius: var(--radius-pill);
-    background: var(--surface-alt-hover);
+    background: var(--surface-alt-hover); cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+.seg:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+    .seg:hover { transform: scaleY(1.35); }
 }
 .seg::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit;
@@ -122,23 +124,91 @@ textarea.text-input { resize: vertical; min-height: 6rem; line-height: 1.5; font
 .seg.current::after { transform: scaleX(0.5); }
 .seg.done-correct::after { transform: scaleX(1); background: var(--success); }
 /* Wrong = striped, not just red: the result never depends on colour alone */
-.seg.done-wrong::after {
-    transform: scaleX(1);
-    background: repeating-linear-gradient(135deg, var(--danger) 0 3px, color-mix(in srgb, var(--danger) 40%, var(--surface)) 3px 6px);
-}
-.seg.done-skip::after { transform: scaleX(1); background: var(--ink-faint); opacity: 0.55; }
+.seg.done-wrong::after { transform: scaleX(1); background: var(--danger); }
+.seg.done-skip::after { transform: scaleX(1); background: var(--ink-faint); opacity: 0.45; }
 .seg-bar { flex: 1; position: relative; overflow: hidden; border-radius: var(--radius-pill); background: var(--surface-alt-hover); }
-.seg-bar > i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: inherit; transition: width var(--dur-slow) var(--ease-out); }
+.seg-bar > i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--cta-bg); border-radius: inherit; transition: width var(--dur-slow) var(--ease-out); }
 
 .quiz-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-4); min-height: 1.75rem; }
-.progress-label { font-size: var(--fs-sm); font-weight: 650; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.progress-label b { color: var(--ink); font-weight: 750; }
+.progress-label {
+    all: unset; box-sizing: border-box;
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    min-height: var(--tap); padding-inline: var(--s-2); margin-inline-start: calc(var(--s-2) * -1); margin-block: -0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-sm); font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.progress-label:disabled { cursor: default; }
+.progress-label:not(:disabled):hover { background: var(--surface-alt); color: var(--ink); }
+.progress-label:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.progress-label b { color: var(--ink); font-weight: 700; }
+.progress-caret { font-size: 0.75em; opacity: 0.7; }
+
+.q-jump-dialog[open] {
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: min(80dvh, 36rem);
+    display: flex; flex-direction: column;
+    gap: var(--s-4);
+}
+.q-jump-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); }
+.q-jump-head h2 { margin: 0 0 2px; }
+.q-jump-sub { margin: 0; font-size: var(--fs-xs); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.q-jump-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+    gap: var(--s-2);
+    overflow-y: auto;
+    padding: 3px;
+}
+.q-jump-cell {
+    all: unset; box-sizing: border-box;
+    display: grid; place-items: center;
+    min-height: 2.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: var(--fs-sm); font-weight: 600; font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.q-jump-cell:hover { background: var(--surface-alt); border-color: var(--ink-faint); }
+.q-jump-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.q-jump-cell.is-correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+.q-jump-cell.is-wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.q-jump-cell.is-skipped { background: color-mix(in srgb, var(--warn) 12%, var(--surface)); border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); }
+.q-jump-cell.is-current { outline: 2px solid var(--cta-bg); outline-offset: 1px; font-weight: 750; }
 .chip {
     display: inline-flex; align-items: center;
     max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     padding: 0.2rem 0.65rem; border-radius: var(--radius-pill);
-    background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 80%, var(--ink));
+    background: var(--surface-alt); color: var(--ink-soft); border: 1px solid var(--border);
     font-size: max(var(--fs-xs), 0.75rem); font-weight: 650; letter-spacing: 0.02em;
+}
+.quiz-meta-tags { display: flex; align-items: center; gap: var(--s-2); min-width: 0; justify-content: flex-end; }
+.quiz-meta-tags .chip { max-width: none; }
+.chip-skip {
+    all: unset; box-sizing: border-box;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: var(--tap); min-width: var(--tap);
+    margin-block: -0.5rem;
+    cursor: pointer; white-space: nowrap;
+    border-radius: var(--radius-pill);
+}
+.chip-skip-pill {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    padding: 0.2rem 0.65rem; border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+    color: var(--warn);
+    border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+    font-size: max(var(--fs-xs), 0.75rem); font-weight: 650;
+    transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.chip-skip:active .chip-skip-pill { transform: scale(0.96); }
+.chip-skip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+    .chip-skip:hover .chip-skip-pill { background: color-mix(in srgb, var(--warn) 20%, var(--surface)); }
 }
 
 /* Typographic weight follows the content, not a fixed rule:
@@ -209,22 +279,30 @@ textarea.text-input { resize: vertical; min-height: 6rem; line-height: 1.5; font
 .option-badge .draw { stroke-dasharray: 28; animation: draw 380ms var(--ease-out) 120ms both; }
 
 @media (hover: hover) and (pointer: fine) {
-    .option-item:not(:disabled):hover { border-color: var(--accent); background: var(--accent-soft); transform: translateX(3px); box-shadow: var(--shadow-raise); }
-    [dir="rtl"] .option-item:not(:disabled):hover { transform: translateX(-3px); }
-    .option-item:not(:disabled):hover .option-key { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: scale(1.06); }
+    .option-item:not(:disabled):hover { border-color: var(--ink-faint); background: var(--surface-alt); }
+    .option-item:not(:disabled):hover .option-key { border-color: var(--ink-faint); color: var(--ink); }
+}
+
+.option-item.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+}
+.option-item.selected .option-key {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
 }
 
 /* opaque tints (not rgba) so the verdict colour stays pure on any card tone */
 .option-item.correct {
-    background: color-mix(in srgb, var(--success) 12%, var(--surface)); border-color: var(--success); color: var(--ink);
-    animation: pop 520ms var(--ease-spring) both, ring-out 760ms var(--ease-out) both;
+    background: var(--success-soft); border-color: var(--success); color: var(--ink);
 }
 .option-item.correct .option-key { background: var(--success); border-color: var(--success); color: var(--on-success); }
 .option-item.correct .option-badge { background: var(--success); color: var(--on-success); opacity: 1; animation: badge-in 420ms var(--ease-spring) both; }
 
 .option-item.wrong {
-    background: color-mix(in srgb, var(--danger) 11%, var(--surface)); border-color: var(--danger);
-    animation: shake 420ms var(--ease-out) both;
+    background: var(--danger-soft); border-color: var(--danger);
 }
 .option-item.wrong .option-key { background: var(--danger); border-color: var(--danger); color: var(--on-danger); }
 .option-item.wrong .option-badge { background: var(--danger); color: var(--on-danger); opacity: 1; animation: badge-in 420ms var(--ease-spring) both; }
@@ -264,19 +342,25 @@ textarea.text-input { resize: vertical; min-height: 6rem; line-height: 1.5; font
 .rationale-title .answer-line { margin-inline-start: auto; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--ink-soft); }
 .rationale-text:not(:empty) { margin-top: var(--s-2); }
 
-/* The action bar sticks to the bottom of the screen: the next step is always
-   inside the thumb zone, however tall the question or explanation is. */
+/* Footer sits cleanly below content on Builder/Results (never clipping buttons);
+   on the Quiz screen it stays docked in the thumb zone with a crisp hairline rule. */
 .card-footer {
-    position: sticky; bottom: 0; z-index: 3;
+    position: static;
     display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+    margin-top: var(--s-5);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--border);
+}
+.screen-quiz .card-footer {
+    position: sticky; bottom: 0; z-index: 3;
     margin-top: auto;
     margin-inline: calc(var(--pad-card) * -1);
-    padding: var(--s-5) var(--pad-card) 0;
-    background: linear-gradient(to bottom, transparent 0, var(--surface) 1.5rem);
+    padding: var(--s-3) var(--pad-card) var(--s-3);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
 }
-.card-footer::before { content: ""; position: absolute; inset: 1.5rem 0 0 0; background: var(--surface); z-index: -1; }
+.screen-quiz .quiz-main { padding-bottom: var(--s-5); }
 .card-footer .btn-primary { margin-inline-start: auto; }
-.screen > .card-footer { padding-bottom: 0; }
 .kbd-hint { display: none; align-items: center; gap: var(--s-2); font-size: max(var(--fs-xs), 0.75rem); color: var(--ink-faint); }
 @media (hover: hover) and (pointer: fine) { .kbd-hint { display: inline-flex; } }
 kbd {
@@ -381,12 +465,11 @@ textarea.text-input.plain { font-family: inherit; min-height: 4.5rem; }
 .results-hero { display: flex; align-items: center; gap: var(--s-5); margin-bottom: var(--s-5); }
 .score-ring { position: relative; width: 9.25rem; height: 9.25rem; flex-shrink: 0; }
 .score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
-.ring-track { fill: none; stroke: var(--surface-alt-hover); stroke-width: 10; }
+.ring-track { fill: none; stroke: var(--surface-alt-hover); stroke-width: 8; }
 .ring-fill {
-    fill: none; stroke: url(#ring-grad); stroke-width: 10; stroke-linecap: round;
+    fill: none; stroke: var(--cta-bg); stroke-width: 8; stroke-linecap: round;
     stroke-dasharray: 326.73; stroke-dashoffset: 326.73;
-    transition: stroke-dashoffset 1200ms var(--ease-out) 200ms;
-    filter: drop-shadow(0 0 6px var(--glow-1));
+    transition: stroke-dashoffset 900ms var(--ease-out) 150ms;
 }
 .ring-fill.is-empty { opacity: 0; }
 .score-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
@@ -411,7 +494,7 @@ textarea.text-input.plain { font-family: inherit; min-height: 4.5rem; }
     background: var(--surface-alt); border: 1px solid var(--border);
     animation: rise var(--dur-slow) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 80ms + 300ms);
 }
-.stat-box::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--stat-color, var(--accent)); }
+
 .stat-value { font-size: 2rem; font-weight: 760; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--stat-color, var(--ink)); }
 .stat-label { margin-top: var(--s-1); font-size: max(var(--fs-xs), 0.72rem); font-weight: 650; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; word-break: keep-all; }
 .stat-right { --stat-color: var(--success); }
@@ -513,9 +596,11 @@ textarea.text-input.plain { font-family: inherit; min-height: 4.5rem; }
     padding: 0.12em 0.4em; border-radius: 6px;
     background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 70%, var(--ink));
     overflow-wrap: anywhere;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
 .option-label.zl-content code, .option-text.zl-content code { background: var(--surface-alt); color: var(--ink); border: 1px solid var(--border); }
 .option-item.correct code, .option-item.wrong code { background: transparent; border-color: currentColor; color: var(--ink); }
+.rationale-card code { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); border: 1px solid var(--border); }
 
 /* Code blocks: a dark "terminal" panel in both themes — a deliberate contrast anchor */
 .zl-content .zl-cb {

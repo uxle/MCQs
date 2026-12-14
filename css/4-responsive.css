@@ -42,12 +42,12 @@
 
 /* Supported-content chips: lead label drops on phones, chips share the row evenly */
 @container mcq (max-width: 30rem) {
-    .feature-chips .feature-lead { flex: 1 0 100%; padding: 0; }
-    .feature-chips li:not(.feature-lead) { flex: 1 1 auto; justify-content: center; }
-}
-@container mcq (max-width: 21rem) {
-    .feature-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .feature-chips .feature-lead { grid-column: 1 / -1; }
+    .home { gap: var(--s-4); }
+    .hero-title { margin-bottom: var(--s-2); }
+    .upload-dropzone { padding: var(--s-4); }
+    .feature-chips { margin-top: var(--s-1); padding-top: var(--s-3); gap: var(--s-2) var(--s-3); }
+    .feature-chips .feature-lead { padding: 0; }
+    .feature-chips li:not(.feature-lead) { flex: 0 1 auto; }
 }
 
 /* Phone charts/diagrams: keep their text legible by letting the panel scroll
