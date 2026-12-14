@@ -30,7 +30,7 @@ function countUp(el, to, { duration = 900, suffix = "", delay = 0 } = {}) {
 
 function confetti(host) {
     if (reduceMotion()) return;
-    const colors = ["var(--accent)", "var(--accent-2)", "var(--success)", "#ffd166", "#ff7aa2"];
+    const colors = ["var(--accent)", "var(--cta-bg)", "var(--success)", "#ffd166", "#ff7aa2"];
     const layer = document.createElement("div");
     layer.className = "confetti";
     layer.setAttribute("aria-hidden", "true");
@@ -55,7 +55,7 @@ function renderResultsView(rootEl) {
                 <div class="score-ring" id="score-ring" role="img" aria-label="Score">
                     <svg viewBox="0 0 120 120" aria-hidden="true">
                         <defs><linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/>
+                            <stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--cta-bg)"/>
                         </linearGradient></defs>
                         <circle class="ring-track" cx="60" cy="60" r="52"/>
                         <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52"/>

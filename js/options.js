@@ -12,6 +12,7 @@
             btn.className = "option-item";
             btn.style.setProperty("--i", String(idx));
             btn.dataset.index = String(idx);
+            btn.setAttribute("aria-pressed", "false");
             if (window.MCQ.isRtl(window.MCQ.zoltoPlainText(optText))) btn.dir = "rtl";
 
             const key = document.createElement("span");
@@ -36,6 +37,14 @@
         });
     }
 
+    function setSelectedOption(container, selectedIdx) {
+        container.querySelectorAll(".option-item").forEach((opt, idx) => {
+            const isSelected = selectedIdx !== null && idx === selectedIdx;
+            opt.classList.toggle("selected", isSelected);
+            opt.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        });
+    }
+
     function srNote(text) {
         const s = document.createElement("span");
         s.className = "sr-only";
@@ -48,6 +57,8 @@
         if (selectedIdx !== null && selectedIdx !== correctIdx) container.classList.add("has-wrong");
 
         container.querySelectorAll(".option-item").forEach((opt, idx) => {
+            opt.classList.remove("selected");
+            opt.removeAttribute("aria-pressed");
             opt.disabled = true;
             const badge = opt.querySelector(".option-badge");
             if (idx === correctIdx) {
@@ -64,5 +75,6 @@
 
     window.MCQ = window.MCQ || {};
     window.MCQ.renderOptions = renderOptions;
+    window.MCQ.setSelectedOption = setSelectedOption;
     window.MCQ.applyOptionStyles = applyOptionStyles;
 })();

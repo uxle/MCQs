@@ -1,13 +1,29 @@
 (function () {
+    const ORDER = ["light", "warm", "dark"];
+    const LABELS = {
+        light: "Switch to warm eye-care mode",
+        warm: "Switch to dark mode",
+        dark: "Switch to light mode"
+    };
+    const ICONS = {
+        light: "eye",
+        warm: "moon",
+        dark: "sun"
+    };
+
     function currentTheme() {
-        return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+        const t = document.documentElement.dataset.theme;
+        return ORDER.includes(t) ? t : "light";
+    }
+
+    function nextTheme(theme) {
+        return ORDER[(ORDER.indexOf(theme) + 1) % ORDER.length];
     }
 
     function applyThemeUI(toggleBtn, theme, animate) {
-        const next = theme === "dark" ? "light" : "dark";
-        toggleBtn.innerHTML = window.MCQ.icon(theme === "dark" ? "sun" : "moon");
-        toggleBtn.setAttribute("aria-label", `Switch to ${next} mode`);
-        toggleBtn.title = `Switch to ${next} mode`;
+        toggleBtn.innerHTML = window.MCQ.icon(ICONS[theme]);
+        toggleBtn.setAttribute("aria-label", LABELS[theme]);
+        toggleBtn.title = LABELS[theme];
 
         if (animate) {
             toggleBtn.classList.remove("spin");
@@ -26,7 +42,7 @@
         applyThemeUI(toggleBtn, currentTheme(), false);
 
         toggleBtn.addEventListener("click", () => {
-            const next = currentTheme() === "dark" ? "light" : "dark";
+            const next = nextTheme(currentTheme());
             document.documentElement.dataset.theme = next;
 
             try {
